@@ -285,3 +285,42 @@
   .m-only a.m-btn-ghost{color:#e8b84a}
   .m-only a.m-btn-primary{font-size:13px}
 }
+@media (max-width: 800px){
+  .m-aud{justify-items:center;gap:16px}
+  .m-aud figure{width:100%;max-width:260px}
+  .m-aud img{height:auto;aspect-ratio:auto;object-fit:contain;background:#eef5e6}
+}
+
+/* v3 fixes: compact pill buttons + circular green backdrop (mobile) */
+@media (max-width: 800px){
+  .m-cta{display:flex;flex-wrap:nowrap;gap:12px;justify-content:center}
+  .m-only .m-btn-primary,.m-only .m-btn-ghost{flex:0 0 auto;height:48px;font-size:15px;padding:0 20px;gap:10px;min-width:0}
+  .m-only .m-btn-primary{padding:0 22px 0 6px;gap:12px}
+  .m-only .m-btn-primary .m-ico{flex:0 0 36px;width:36px;height:36px}
+  .m-only .m-btn-ghost{padding:0 20px 0 22px}
+  .m-only .m-btn-ghost::after{font-size:16px}
+  .m-hero .m-arch{border-radius:50% 50% 28px 28px / 42% 42% 28px 28px;aspect-ratio:1/1;max-width:300px}
+}
+
+/* v4: keep the whole head inside the mobile hero backdrop */
+@media (max-width: 800px){
+  .m-hero .m-arch{aspect-ratio:1/1.08}
+  .m-hero .m-arch img{height:auto;width:84%;max-width:none;bottom:0}
+}
+
+/* v5: mobile animations, same feel as desktop */
+@keyframes mFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (max-width: 800px){
+  /* hero plays on load, staggered */
+  .m-hero > *{animation:mFadeUp .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 110ms + 100ms)}
+  .m-hero .m-arch{animation-name:heroManRise;animation-duration:1.2s;animation-delay:.25s}
+  /* other sections reveal on scroll */
+  .js .m-sec:not(.m-hero) > :not(.bg){opacity:0;translate:0 30px;transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+  .js .m-sec:not(.m-hero).in > :not(.bg){opacity:1;translate:0 0}
+  .js .m-sec:not(.m-hero) > .bg{opacity:0;scale:1.03;transition:opacity 1s ease,scale 1.4s cubic-bezier(.2,.7,.2,1)}
+  .js .m-sec:not(.m-hero).in > .bg{opacity:1;scale:1}
+}
+@media (max-width: 800px) and (prefers-reduced-motion: reduce){
+  .m-hero > *,.m-hero .m-arch{animation:none !important}
+  .js .m-sec:not(.m-hero) > *{opacity:1 !important;translate:none !important;scale:1 !important;transition:none !important}
+}

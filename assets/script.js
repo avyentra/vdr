@@ -132,3 +132,26 @@
   win.addEventListener('mouseleave', restart);
   restart();
 })();
+
+// Mobile sections: same scroll-triggered entrance as desktop (adds "in" once visible).
+(function () {
+  var secs = [].slice.call(document.querySelectorAll('.m-sec:not(.m-hero)'));
+  secs.forEach(function (el) {
+    [].forEach.call(el.children, function (c, k) {
+      if (!c.classList.contains('bg')) c.style.setProperty('--i', Math.min(k, 8));
+    });
+  });
+  if (!('IntersectionObserver' in window)) { secs.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  secs.forEach(function (el) { io.observe(el); });
+})();
+// Stagger the mobile hero's children on load.
+(function () {
+  var hero = document.querySelector('.m-hero');
+  if (!hero) return;
+  [].forEach.call(hero.children, function (c, k) { c.style.setProperty('--i', k); });
+})();
