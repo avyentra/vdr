@@ -1,0 +1,60 @@
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:700;src:url(fonts/fraunces-latin-700-italic.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;src:url(fonts/figtree-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:700;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:800;src:url(fonts/figtree-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Dancing Script';font-style:normal;font-weight:400;src:url(fonts/dancing-script-latin-400-normal.woff2) format('woff2')}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#fbf3e4;font-family:Figtree,system-ui,sans-serif;overflow-x:hidden}
+  #page{position:relative;width:1916px;height:7498px;margin:0 auto;overflow:hidden;color:#ffffff;background:#fbf3e4;transform-origin:top center}
+  .sec{position:absolute;left:0;overflow:hidden}
+  .sec img.bg{position:absolute;left:0;top:0;display:block}
+  .abs{position:absolute}
+
+  /* scroll reveal: each section slides up and fades in as it enters the viewport */
+  .sec{will-change:transform}
+
+/* ---- hero entrance animation ---- */
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes heroManRise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.hero .bg.fadeIn{animation:heroFadeIn 1s ease both}
+.hero .man{animation:heroManRise 1.2s cubic-bezier(.2,.7,.2,1) .2s both}
+.hero .anim{animation:heroFadeUp .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.hero .abs.fadeIn{animation:heroFadeIn 1s ease 1.9s both}
+@media (prefers-reduced-motion: reduce){
+  .hero .bg.fadeIn,.hero .man,.hero .anim,.hero .abs.fadeIn{animation:none}
+}
+
+/* ---- section entrance animation: plays when the section scrolls into view ---- */
+.js .sec:not(.hero) > .bg{opacity:0;scale:1.03;transition:opacity 1s ease,scale 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .sec:not(.hero).in > .bg{opacity:1;scale:1}
+.js .sec:not(.hero) > :not(.bg){opacity:0;translate:0 36px;transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 70ms + 150ms)}
+.js .sec:not(.hero).in > :not(.bg){opacity:1;translate:0 0}
+@media (prefers-reduced-motion: reduce){
+  .js .sec:not(.hero) > *{opacity:1 !important;translate:none !important;scale:1 !important;transition:none !important}
+}
+
+/* ---- testimonials carousel: cards slide one at a time, right to left ---- */
+.tc-window{position:absolute;width:1229px;height:177px;overflow:hidden}
+.tc-track{position:absolute;left:0;top:0;height:177px;display:flex;gap:16px;will-change:transform}
+.tc-card{position:relative;flex:0 0 399px;height:177px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(246,248,236,.93));box-shadow:0 12px 30px rgba(30,80,20,.12),inset 0 0 0 1px rgba(255,255,255,.7);margin:0}
+.tc-photo{position:absolute;left:18px;top:17px;width:117px;height:143px;border-radius:14px;object-fit:cover;display:block}
+.tc-quote-mark{position:absolute;left:146px;top:4px;font-family:Fraunces,serif;font-weight:700;font-size:58px;line-height:1;color:#3a7d1c}
+.tc-text{position:absolute;left:159px;top:41px;margin:0;font-size:14.5px;line-height:18px;color:#111;white-space:nowrap}
+.tc-line{position:absolute;left:163px;top:116px;width:25px;height:2px;background:#3a7d1c;border-radius:2px}
+.tc-name{position:absolute;left:163px;top:122px;font-size:16px;line-height:20px;font-weight:700;color:#111}
+.tc-role{position:absolute;left:163px;top:142px;font-size:13px;line-height:16px;color:#222}
+.tc-stars{position:absolute;left:299px;top:125px;font-size:14px;line-height:18px;color:#f5b400;letter-spacing:1px}
+.tc-arrow{position:absolute;width:58px;height:58px;border-radius:50%;border:0;padding:0;margin:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(30,80,20,.18);color:#1f5c1f;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.tc-arrow:hover{background:#fff;transform:scale(1.06)}
+.tc-arrow:focus-visible{outline:3px solid #8fe63a;outline-offset:3px}
+.tc-dots{position:absolute;left:925px;top:428px;width:75px;height:12px;display:flex;justify-content:space-between;align-items:center}
+.tc-dots span{width:10px;height:10px;border-radius:50%;background:#b9d9a5;transition:background .3s ease,transform .3s ease}
+.tc-dots span.on{background:#1f5c1f;transform:scale(1.2)}
+.js .sec:not(.hero) .tc-window{opacity:0;translate:0 30px;transition:opacity .8s ease,translate .9s ease;transition-delay:.3s}
+.js .sec:not(.hero).in .tc-window{opacity:1;translate:0 0}
+@media (prefers-reduced-motion: reduce){ .tc-track{transition:none !important} }
