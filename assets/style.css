@@ -9,7 +9,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{background:#fbf3e4;font-family:Figtree,system-ui,sans-serif;overflow-x:hidden}
-  #page{position:relative;width:1916px;height:7498px;margin:0 auto;overflow:hidden;color:#ffffff;background:#fbf3e4;transform-origin:top center}
+  #page{position:relative;width:1916px;height:8545px;margin:0 auto;overflow:hidden;color:#ffffff;background:#fbf3e4;transform-origin:top center}
   .sec{position:absolute;left:0;overflow:hidden}
   .sec img.bg{position:absolute;left:0;top:0;display:block}
   .abs{position:absolute}
@@ -324,3 +324,129 @@
   .m-hero > *,.m-hero .m-arch{animation:none !important}
   .js .m-sec:not(.m-hero) > *{opacity:1 !important;translate:none !important;scale:1 !important;transition:none !important}
 }
+
+/* v7: mobile pillar cards, text only (no green icon tile) */
+@media (max-width: 800px){
+  .m-pillars{gap:14px}
+  .m-pillars div{padding:22px 24px;border-radius:20px;background:#fff;box-shadow:0 10px 24px rgba(60,50,20,.07);font-size:22px;font-weight:700;color:#0d0d0d;line-height:1.2}
+  .m-pillars div::before{content:none;display:none}
+}
+
+/* v8: mobile pillar cards with icons (mint circle, green line icon) */
+@media (max-width: 800px){
+  .m-pillars div{display:flex;align-items:center;gap:18px;padding:20px 22px;position:relative;overflow:hidden}
+  .m-pillars div::before{content:none;display:none}
+  .m-pillars div::after{content:'';position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#8fe63a,#2f7a25)}
+  .m-pillars .pi{flex:0 0 58px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e9f5e1;color:#2f7a25}
+  .m-pillars .pi svg{width:28px;height:28px}
+  .m-pillars span{display:block}
+  .m-pillars small{display:block;font-size:11px;letter-spacing:.18em;color:#3f7d2a;font-weight:700;margin-bottom:6px}
+}
+
+/* v9: pillar titles on one line (mobile) */
+@media (max-width: 800px){
+  .m-pillars br{display:none}
+  .m-pillars span{white-space:nowrap}
+  .m-pillars div{font-size:20px}
+}
+
+/* v10: curriculum icons inside the green tiles (mobile) */
+.m-modules li::before{content:none;display:none}
+.m-modules .mi{grid-row:span 3;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#b6f25a,#6fcf2a);color:#0b1f10;box-shadow:0 8px 18px rgba(143,230,58,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.m-modules .mi svg{width:24px;height:24px}
+.cnt{font-variant-numeric:tabular-nums}
+
+/* v11: smaller mobile hero headline */
+@media (max-width: 800px){
+  .m-h1{font-size:50px}
+  .m-h1 .i{font-size:46px}
+  .m-h1 .g{font-size:66px}
+}
+
+/* v12: desktop navigation links */
+.nav-hit{position:absolute;z-index:20;display:block;border-radius:999px;cursor:pointer;text-decoration:none}
+.nav-hit:hover{background:rgba(143,230,58,.12)}
+.nav-hit:focus-visible{outline:2px solid #e8b84a;outline-offset:2px}
+
+/* v13: footer links, subscribe + form feedback */
+.foot-hit{z-index:20}
+.sub-input::placeholder{color:transparent}
+.sub-input:focus{box-shadow:none}
+.m-msg{margin:12px 0 0;font-size:15px;line-height:1.4;color:#b6f25a;min-height:20px}
+.m-msg.err{color:#ffb4a8}
+
+/* v14: desktop FAQ + early-access hit areas */
+.faq-hit{position:absolute;z-index:20;background:transparent;border:0;cursor:pointer;border-radius:12px}
+.faq-hit:hover{background:rgba(143,230,58,.08)}
+.faq-hit:focus-visible{outline:2px solid #e8b84a;outline-offset:2px}
+.early-form input::placeholder{color:#3a3a3a;opacity:1}
+.early-lbl{display:none !important}
+.early-form input:focus{box-shadow:0 0 0 2px rgba(143,230,58,.6);border-radius:999px}
+
+/* v15: desktop FAQ accordion (HTML, multi-open) */
+.faq-list{position:absolute;left:278px;top:326px;width:608px;z-index:5;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:rgba(8,36,14,.55);border:1.5px solid rgba(143,230,58,.45);border-radius:16px;overflow:hidden;transition:border-color .3s,box-shadow .3s,background .3s}
+.faq-item.is-open{border-color:#8fe63a;background:rgba(12,48,18,.7);box-shadow:0 0 22px rgba(143,230,58,.35)}
+.faq-q{all:unset;box-sizing:border-box;width:100%;min-height:56px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font:700 20px/26px Figtree,system-ui,sans-serif;color:#fff}
+.faq-q:focus-visible{outline:2px solid #e8b84a;outline-offset:2px;border-radius:12px}
+.faq-ico{flex:0 0 22px;width:22px;height:22px;color:#fff;transition:transform .35s ease}
+.faq-item.is-open .faq-ico{transform:rotate(45deg);color:#b6f25a}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.faq-a>div{overflow:hidden}
+.faq-a p{margin:0;padding:0 22px 0;font:400 16px/22.5px Figtree,system-ui,sans-serif;color:#e8f2e0;max-width:560px;opacity:0;transition:opacity .3s,padding .3s}
+.faq-item.is-open .faq-a{grid-template-rows:1fr}
+.faq-item.is-open .faq-a p{opacity:1;padding:0 22px 20px}
+
+/* v16: keep the FAQ list inside its section even when every item is open */
+.faq-list{top:318px;gap:8px}
+.faq-q{min-height:48px;font-size:19px;line-height:24px}
+.faq-a p{font-size:15px;line-height:21px;max-width:580px}
+.faq-item.is-open .faq-a p{padding:0 22px 12px}
+
+/* v17: light mission background (desktop). Wash over the whole section. */
+.mission-wash{position:absolute;left:0;top:0;width:1920px;height:600px;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(250,245,232,.92) 0%,rgba(250,245,232,.88) 42%,rgba(250,245,232,.78) 62%,rgba(250,245,232,.25) 85%,rgba(250,245,232,0) 100%)}
+/* Original photo pixels shown again above the wash, so the man and the pill row stay vivid */
+.hl{position:absolute;z-index:2;pointer-events:none;background-image:url(mission-bg.webp);background-repeat:no-repeat;background-size:1920px 1101px}
+#d-mission .abs,#d-mission .abs *{z-index:3}
+.hl-pill{border-radius:30px;overflow:hidden}
+.hl-man{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+#d-mission .on-light{color:#0d2e0d !important}
+
+#d-mission .grad-light{background-image:linear-gradient(90deg,#2f7a25 0%,#4fae35 100%) !important}
+
+/* v18: growth section paints above the mission section so the man's shoes are never clipped by the cream top of the next section */
+#d-growth{z-index:2}
+#d-growth > img{overflow:visible}
+
+/* FAQ accordion + early-access form (interactive overlay on the reference background) */
+#d-faq .faq-item{position:absolute;box-sizing:border-box}
+#d-faq .faq-q{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;border:0;background:none;padding:14px 80px 0 31px;text-align:left;font:700 22px/28px Figtree,system-ui,sans-serif;color:#0d2e0d;cursor:pointer;z-index:2}
+#d-faq .faq-q:focus-visible{outline:2px solid #6fcf2a;outline-offset:-4px;border-radius:14px}
+#d-faq .faq-a{display:none;position:absolute;left:0;right:0;top:56px;padding:0 31px;font:400 19px/28px Figtree,system-ui,sans-serif;color:#1c1c1c;z-index:4;pointer-events:none}
+#d-faq .faq-item.is-open .faq-a{display:block;pointer-events:auto}
+#d-faq .faq-item.is-open:not(.first) .faq-a{background:#fbfdf4;border:1px solid #9bd46a;border-radius:16px;padding:14px 31px;box-shadow:0 12px 26px rgba(0,0,0,.12)}
+#d-faq .faq-item.is-open:not(.first) .faq-a{min-height:56px}
+#d-faq .early-form input,#d-faq .early-form .early-btn{position:absolute;box-sizing:border-box;pointer-events:auto}
+#d-faq .early-form input{height:60px;border:0;background:transparent;padding:0 20px 0 69px;font:400 20px/24px Figtree,system-ui,sans-serif;color:#1c1c1c;outline:none;border-radius:30px}
+#d-faq .early-form input::placeholder{color:#3a3a3a;opacity:1}
+#d-faq .early-form input:focus{background:rgba(111,207,42,.12)}
+#d-faq .early-form .early-btn{left:1001px;top:610px;width:791px;height:72px;border:0;background:transparent;color:#ffffff;font:700 26px/72px Figtree,system-ui,sans-serif;text-align:center;cursor:pointer;padding:0;border-radius:40px}
+#d-faq .early-form .early-btn:focus-visible{outline:2px solid #ffffff;outline-offset:-6px}
+/* keep the reference look: no legacy card background on the overlay items */
+#d-faq .faq-item,#d-faq .faq-item.is-open{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;transition:none}
+#d-faq .faq-q{display:block;min-height:0;height:100%;padding:14px 80px 0 31px;box-sizing:border-box;font:700 22px/28px Figtree,system-ui,sans-serif;color:#0d2e0d;background:none;border:0}
+#d-faq .faq-item.is-open:not(.first) .faq-a{background:#fbfdf4;border:1px solid #9bd46a;border-radius:16px;padding:14px 31px;box-shadow:0 12px 26px rgba(0,0,0,.12)}
+#d-faq .faq-q{display:flex;align-items:flex-start;justify-content:flex-start}
+
+/* footer: reference look with working newsletter form */
+.site-footer-d a:hover{color:#b6f25a}
+.site-footer-d .sub-form input{border:1.5px solid rgba(182,242,90,.55);border-radius:30px;background:transparent;padding:0 20px 0 70px;font:400 18px/24px Figtree,system-ui,sans-serif;color:#ffffff;outline:none}
+.site-footer-d .sub-form input::placeholder{color:#e6efdc;opacity:.85}
+.site-footer-d .sub-form input:focus{background:rgba(182,242,90,.08)}
+.site-footer-d .sub-btn{border:0;background:transparent;padding:0 0 0 24px;margin:0;text-align:left;font:700 21px/58px Figtree,system-ui,sans-serif;color:#ffffff;cursor:pointer;border-radius:40px}
+.site-footer-d .sub-btn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+/* open answer panels must not block clicks on the questions underneath */
+#d-faq .faq-a,#d-faq .faq-item.is-open .faq-a{pointer-events:none}
+#d-faq .faq-a p{margin:0;padding:0;opacity:1;color:#1c1c1c;font:400 19px/28px Figtree,system-ui,sans-serif;max-width:none}
+#d-faq .faq-item.is-open .faq-a p{opacity:1;padding:0}

@@ -155,3 +155,154 @@
   if (!hero) return;
   [].forEach.call(hero.children, function (c, k) { c.style.setProperty('--i', k); });
 })();
+
+// Stat counters: every number on the page (mobile .m-stats and desktop .cnt) counts up from 0
+// once it scrolls into view. Text such as "Real-World" is left alone.
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.m-stats b, .cnt')).filter(function (el) {
+    return /^\d[\d,]*/.test(el.textContent.trim());
+  });
+  if (!els.length) return;
+  function run(el) {
+    var raw = el.textContent.trim();
+    var m = raw.match(/^([\d,]+)(.*)$/);
+    if (!m || reduce) return;
+    var target = parseInt(m[1].replace(/,/g, ''), 10);
+    var suffix = m[2];
+    if (isNaN(target)) return;
+    function fmt(n) { return Math.round(n).toLocaleString('en-US') + suffix; }
+    var start = null, dur = 1600;
+    el.textContent = fmt(0);
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    requestAnimationFrame(step);
+  }
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        var el = e.target, wait = 0;
+        // wait until the element's own fade-in (style --d, or the mobile hero stagger) has played
+        var d = parseFloat(el.style.getPropertyValue('--d')) || 0;
+        if (el.classList.contains('anim')) wait = d * (/ms$/.test(el.style.getPropertyValue('--d')) ? 1 : 1000);
+        if (el.closest && el.closest('.m-hero')) wait = 900;
+        setTimeout(function () { run(el); }, wait);
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+// Desktop nav: smooth scroll to a section, accounting for the zoomed page.
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.nav-hit');
+    if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = t.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+})();
+
+// FAQ (desktop): one question open at a time. Opening a question closes the one that was open.
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.faq-item'));
+  items.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('is-open');
+      items.forEach(function (other) {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+
+// Early-access forms (desktop + mobile): check the fields, then open an email to ceo@avyentra.com.
+// A static site cannot send email by itself, so this opens the visitor's mail app with the details filled in.
+(function () {
+  var TO = 'business@avyentra.com';
+  var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var toastEl = null, toastTimer = null;
+  function toast(text, bad) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      toastEl.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);max-width:min(92vw,520px);padding:14px 22px;border-radius:14px;font:600 16px/22px Figtree,system-ui,sans-serif;color:#0d2e0d;background:#f4f8ec;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;transition:opacity .3s,transform .3s;z-index:9999;pointer-events:none;text-align:center';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = text;
+    toastEl.style.color = bad ? '#8a1f14' : '#0d2e0d';
+    toastEl.style.borderLeft = bad ? '5px solid #c0392b' : '5px solid #6fcf2a';
+    requestAnimationFrame(function () {
+      toastEl.style.opacity = '1';
+      toastEl.style.transform = 'translateX(-50%) translateY(0)';
+    });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.style.opacity = '0';
+      toastEl.style.transform = 'translateX(-50%) translateY(20px)';
+    }, 5000);
+  }
+  function show(el, text, bad) { if (!el) return; el.textContent = text; el.style.color = bad ? '#ffb4a8' : ''; }
+  function send(subject, lines) {
+    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+  var early = document.querySelector('.early-form');
+  if (early) {
+    early.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = early.elements.name.value.trim();
+      var email = early.elements.email.value.trim();
+      var phone = early.elements.phone.value.trim();
+      var msg = null;
+      if (!name) { toast('Please enter your name.', true); return; }
+      if (!re.test(email)) { toast('Please enter a valid email address.', true); return; }
+      toast('Thanks ' + name + '! Your email app will open to send this to us.', false);
+      send('Early access request from ' + name, ['Name: ' + name, 'Email: ' + email, 'Phone: ' + (phone || '-')]);
+    });
+  }
+  var sub = document.querySelector('.sub-form');
+  if (sub) {
+    sub.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = sub.elements.email.value.trim();
+      var msg = sub.parentElement.querySelector('.sub-msg');
+      if (!re.test(v)) { show(msg, 'Please enter a valid email address.', true); return; }
+      show(msg, 'Thanks! Your email app will open to confirm.', false);
+      send('Newsletter subscribe request', ['Email: ' + v]);
+    });
+    var sb = sub.querySelector('.sub-btn');
+    if (sb) sb.addEventListener('click', function (e) { e.preventDefault(); sub.requestSubmit ? sub.requestSubmit() : sub.dispatchEvent(new Event('submit', { cancelable: true })); });
+  }
+  var mob = document.querySelector('.m-form');
+  if (mob) {
+    mob.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = mob.elements.name.value.trim();
+      var email = mob.elements.email.value.trim();
+      var phone = mob.elements.phone.value.trim();
+      var msg = mob.querySelector('.m-msg');
+      if (!name) { show(msg, 'Please enter your name.', true); return; }
+      if (!re.test(email)) { show(msg, 'Please enter a valid email address.', true); return; }
+      show(msg, 'Thanks ' + name + '! Your email app will open to send this to us.', false);
+      send('Early access request from ' + name, ['Name: ' + name, 'Email: ' + email, 'Phone: ' + (phone || '-')]);
+    });
+  }
+})();
